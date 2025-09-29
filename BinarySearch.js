@@ -19,14 +19,50 @@ class Node{
 
     return node;
 }
-function orderNodes(root){
-    if(root == null){return null};
-    console.log(root);
-    orderNodes(root.left);
-    orderNodes(root.right);
+function insert(node,value){
+    if(node === null){return new Node(value)};
+
+    if(node.data == value){return node};
+    
+    if(node.data > value){
+        node.left = insert(node.left,value);
+    }
+    else if (node.data < value){
+        node.right = insert(node.right,value);
+    }
+
+    return node;
 }
 
-const arr = [1, 2, 3, 4,2,3,56,2];
-const root = BinarySearchArray(arr,0,arr.length -1);
-console.log(orderNodes(root));
 
+function orderNodes(node){
+    if(node == null){return null};
+    console.log(node);
+    orderNodes(node.left);
+    orderNodes(node.right);
+}
+
+//helper function
+prettyPrintTree = (node, prefix = '', isLeft = true) => {
+  if (node === null) {
+    return;
+  }
+  if (node.right !== null) {
+    prettyPrintTree(node.right, `${prefix}${isLeft ? '│   ' : '    '}`, false);
+  }
+  console.log(`${prefix}${isLeft ? '└── ' : '┌── '}${node.data}`);
+  if (node.left !== null) {
+    prettyPrintTree(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
+  }
+};
+
+
+const arr = [ 3, 4,5,6,8];
+
+const node = BinarySearchArray(arr,0,arr.length -1);
+insert(node,7);
+insert(node,2);
+insert(node,1)
+
+
+prettyPrintTree(node);
