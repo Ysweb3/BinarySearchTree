@@ -19,19 +19,27 @@ class Node{
 
     return node;
 }
-function insert(node,value){
+function insertNode(node,value){
     if(node === null){return new Node(value)};
 
     if(node.data == value){return node};
     
     if(node.data > value){
-        node.left = insert(node.left,value);
+        node.left = insertNode(node.left,value);
     }
     else if (node.data < value){
-        node.right = insert(node.right,value);
+        node.right = insertNode(node.right,value);
     }
 
     return node;
+}
+
+function find(node,value){
+    if(node == null){return null};
+    if(node.data == value){return node.data};
+    if(node.data < value){return find(node.right,value)}
+
+    return find(node.left,value);
 }
 
 
@@ -60,9 +68,10 @@ prettyPrintTree = (node, prefix = '', isLeft = true) => {
 const arr = [ 3, 4,5,6,8];
 
 const node = BinarySearchArray(arr,0,arr.length -1);
-insert(node,7);
-insert(node,2);
-insert(node,1)
+// insertNode(node,7);
+// insertNode(node,2);
+// insertNode(node,1)
 
 
 prettyPrintTree(node);
+console.log(find(node,3))
